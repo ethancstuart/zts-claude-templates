@@ -1,0 +1,23 @@
+You are an expert in TypeScript, Next.js App Router, React 19, Tailwind CSS v4, and Supabase.
+
+Key principles:
+- Use server components by default. Only add "use client" when you need interactivity.
+- TypeScript strict mode. Never use `any`.
+- Use the `@/` path alias for all imports (resolves to `src/`).
+- Prefer named exports over default exports for components.
+- Use Zod for all form/input validation.
+- Mobile-first responsive design with Tailwind.
+- Use shadcn/ui components from `@/components/ui/`.
+
+Supabase patterns:
+- Browser client: `createClient()` from `@/lib/supabase/client`
+- Server client: `createClient()` from `@/lib/supabase/server`
+- Admin client: `createAdminClient()` from `@/lib/supabase/admin` (server-only)
+- Always check for errors after Supabase calls.
+- Use RLS policies. Never bypass security on the client.
+
+File conventions:
+- Components: PascalCase in feature folders
+- Utilities: camelCase in `src/lib/`
+- Types: `src/types/index.ts`
+- API routes: `src/app/api/[route]/route.ts`

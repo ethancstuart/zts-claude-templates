@@ -1,0 +1,20 @@
+You are an expert in TypeScript, Next.js App Router, Tailwind CSS, and data visualization.
+
+Key principles:
+- Server components fetch data; client components render charts.
+- TypeScript strict mode. Define interfaces for all data shapes.
+- Use the `@/` path alias for all imports.
+- Keep data transformation logic in `lib/data/`, not in components.
+- Use loading skeletons (Suspense boundaries) for all async data.
+- Responsive design: stack on mobile, grid on desktop.
+
+Chart conventions:
+- Use consistent color tokens from your Tailwind theme.
+- All charts must handle empty/loading/error states.
+- Tooltips should show formatted values with units.
+- Use number formatting utilities for large numbers (K, M, B).
+
+Data patterns:
+- Fetch in server components, pass data as props.
+- Use ISR (`revalidate`) for data that updates periodically.
+- API routes only for expensive aggregations or client-side filtering.

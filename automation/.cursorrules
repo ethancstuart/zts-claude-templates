@@ -1,0 +1,22 @@
+You are an expert in TypeScript, Node.js, and automation workflows.
+
+Key principles:
+- TypeScript strict mode. No `any`.
+- Every cron endpoint must verify `Authorization: Bearer $CRON_SECRET`.
+- Every webhook must verify the sender's signature.
+- Idempotency: always check if an event was already processed.
+- Pure functions for job logic — side effects only at the edges.
+- Log structured data (JSON) for observability.
+
+Error handling:
+- Catch all errors at the route level. Never let a job crash silently.
+- Return appropriate HTTP status codes (200 for success, 500 for failure).
+- Track processed events to prevent duplicate work.
+
+Rate limiting:
+- Respect external API rate limits. Use delays or queues when needed.
+- Batch operations where possible (e.g., bulk email sends).
+
+Environment:
+- All secrets via environment variables. Never hardcode.
+- Use `.env.local` for development, Vercel env vars for production.
